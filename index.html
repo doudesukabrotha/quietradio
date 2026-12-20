@@ -83,18 +83,6 @@
   nav a:active { transform: scale(0.96); }
   nav a:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
-  /* A row of faders, like the app's mixer. Decorative only. */
-  .faders { display: grid; gap: 14px; padding: 20px 22px; }
-  .fader { display: grid; grid-template-columns: 62px 1fr 44px; gap: 12px; align-items: center; font-size: 14px; }
-  .fader span:last-child { text-align: right; color: var(--muted); }
-  .track { position: relative; height: 8px; border-radius: 4px; background: var(--well);
-           box-shadow: inset 0 1px 2px rgba(0,0,0,0.7), 0 1px 0 var(--panel-edge); }
-  .track i { position: absolute; left: 0; top: 1px; bottom: 1px; width: var(--v); border-radius: 4px;
-             background: linear-gradient(#ffe0a8, var(--accent)); box-shadow: 0 0 8px rgba(255,199,110,0.7); }
-  .track b { position: absolute; left: var(--v); top: 50%; width: 26px; height: 26px; margin: -13px 0 0 -13px;
-             border-radius: 7px; background: linear-gradient(var(--olive-top), var(--olive-bottom));
-             box-shadow: inset 0 1px 0 rgba(255,255,255,0.4), inset 0 -2px 0 rgba(0,0,0,0.3), 0 3px 5px rgba(0,0,0,0.45); }
-
   h2 { font-size: 22px; margin: 0 0 2px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; }
   h3 { font-size: 16px; margin: 26px 0 6px; padding-top: 18px; border-top: 1px solid var(--rule); display: flex; align-items: center; gap: 10px; }
   h3::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%;
@@ -131,12 +119,6 @@
       <a href="#support">Support</a>
     </nav>
   </header>
-
-  <div class="panel faders" aria-hidden="true">
-    <div class="fader"><span>Rain</span><div class="track" style="--v:62%"><i></i><b></b></div><span>62%</span></div>
-    <div class="fader"><span>Ocean</span><div class="track" style="--v:38%"><i></i><b></b></div><span>38%</span></div>
-    <div class="fader"><span>Brown</span><div class="track" style="--v:20%"><i></i><b></b></div><span>20%</span></div>
-  </div>
 
   <section id="privacy" class="panel">
     <h2>Privacy Policy</h2>
