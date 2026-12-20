@@ -4,68 +4,141 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Quiet Radio — Privacy &amp; Support</title>
+<link rel="icon" href="icon.png">
+<meta name="theme-color" content="#bfb8a8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#333833" media="(prefers-color-scheme: dark)">
 <meta name="description" content="Privacy policy and support for Quiet Radio, a calm sound mixer for iPhone.">
 <style>
   :root {
-    --bg: #e9e4d8;
-    --fg: #1d1c18;
-    --muted: #5f5b50;
-    --accent: #f0a32a;
-    --link: #7a4a00;
-    --rule: #1d1c18;
+    --ink: #30332b;
+    --muted: #55574c;
+    --top: #bfb8a8;
+    --bottom: #a39e8f;
+    --panel-top: #c9c4b5;
+    --panel-bottom: #b4af9f;
+    --panel-edge: rgba(255,255,255,0.55);
+    --panel-shade: rgba(40,38,30,0.35);
+    --olive-top: #8a9070;
+    --olive-bottom: #5c6349;
+    --well: #2a2c26;
+    --accent: #ffc76e;
+    --accent-low: #b38b4d;
+    --link: #5a3a0c;
+    --rule: rgba(48,51,43,0.22);
   }
   @media (prefers-color-scheme: dark) {
     :root {
-      --bg: #181814;
-      --fg: #eeeadf;
-      --muted: #aaa597;
-      --link: #f0a32a;
-      --rule: #eeeadf;
+      --ink: #e0e0cc;
+      --muted: #a9ab99;
+      --top: #333833;
+      --bottom: #1a1f1c;
+      --panel-top: #3a403a;
+      --panel-bottom: #232825;
+      --panel-edge: rgba(255,255,255,0.14);
+      --panel-shade: rgba(0,0,0,0.6);
+      --olive-top: #75805e;
+      --olive-bottom: #4f5940;
+      --well: #121512;
+      --link: #ffc76e;
+      --rule: rgba(224,224,204,0.18);
     }
+    .icon-light { display: none; }
+    .icon-dark { display: block !important; }
   }
   * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
   body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--fg);
-    font: 16px/1.6 ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    margin: 0; min-height: 100vh;
+    color: var(--ink);
+    font: 16px/1.65 ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.16 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E"),
+      linear-gradient(var(--top), var(--bottom));
+    background-attachment: fixed;
   }
-  main { max-width: 680px; margin: 0 auto; padding: 48px 20px 64px; }
-  header { margin-bottom: 40px; }
-  h1 { font-size: 34px; line-height: 1.1; margin: 0 0 6px; font-weight: 800; letter-spacing: 0.02em; }
-  .by { color: var(--muted); margin: 0; }
-  nav { margin-top: 20px; display: flex; gap: 12px; flex-wrap: wrap; }
+  main { max-width: 700px; margin: 0 auto; padding: 28px 16px 56px; }
+  .panel {
+    background: linear-gradient(var(--panel-top), var(--panel-bottom));
+    border-radius: 22px;
+    box-shadow: inset 0 1px 0 var(--panel-edge), inset 0 -1px 0 var(--panel-shade),
+                0 10px 24px -10px var(--panel-shade), 0 2px 4px var(--panel-shade);
+    padding: 24px 22px;
+    margin-bottom: 18px;
+  }
+  header.panel { display: grid; grid-template-columns: auto 1fr; gap: 6px 18px; align-items: center; }
+  .icon { width: 84px; height: 84px; border-radius: 19px; box-shadow: 0 4px 10px var(--panel-shade); grid-row: span 2; }
+  .icon-dark { display: none; }
+  h1 { font-size: 30px; line-height: 1.1; margin: 0; font-weight: 800; letter-spacing: 0.06em; align-self: end; }
+  .by { color: var(--muted); margin: 0; align-self: start; font-size: 14px; }
+  nav { grid-column: 1 / -1; margin-top: 14px; display: flex; gap: 10px; flex-wrap: wrap; }
   nav a {
-    color: var(--fg); text-decoration: none; font-weight: 600;
-    border: 2px solid var(--rule); border-radius: 8px; padding: 6px 14px;
+    flex: 1 1 130px; text-align: center; white-space: nowrap; font-size: 15px; text-decoration: none; font-weight: 600; color: #fff;
+    background: linear-gradient(var(--olive-top), var(--olive-bottom));
+    border-radius: 12px; padding: 11px 14px;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.35), inset 0 -2px 0 rgba(0,0,0,0.25), 0 3px 6px var(--panel-shade);
+    transition: transform .08s ease, filter .15s ease;
   }
-  nav a:hover, nav a:focus-visible { background: var(--accent); color: #1d1c18; border-color: var(--accent); }
-  h2 { font-size: 24px; margin: 48px 0 4px; font-weight: 800; }
-  h3 { font-size: 17px; margin: 28px 0 6px; }
-  .updated { color: var(--muted); font-size: 14px; margin: 0 0 16px; }
+  nav a:hover, nav a:focus-visible { filter: brightness(1.1); }
+  nav a:active { transform: scale(0.96); }
+  nav a:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+  /* A row of faders, like the app's mixer. Decorative only. */
+  .faders { display: grid; gap: 14px; padding: 20px 22px; }
+  .fader { display: grid; grid-template-columns: 62px 1fr 44px; gap: 12px; align-items: center; font-size: 14px; }
+  .fader span:last-child { text-align: right; color: var(--muted); }
+  .track { position: relative; height: 8px; border-radius: 4px; background: var(--well);
+           box-shadow: inset 0 1px 2px rgba(0,0,0,0.7), 0 1px 0 var(--panel-edge); }
+  .track i { position: absolute; left: 0; top: 1px; bottom: 1px; width: var(--v); border-radius: 4px;
+             background: linear-gradient(#ffe0a8, var(--accent)); box-shadow: 0 0 8px rgba(255,199,110,0.7); }
+  .track b { position: absolute; left: var(--v); top: 50%; width: 26px; height: 26px; margin: -13px 0 0 -13px;
+             border-radius: 7px; background: linear-gradient(var(--olive-top), var(--olive-bottom));
+             box-shadow: inset 0 1px 0 rgba(255,255,255,0.4), inset 0 -2px 0 rgba(0,0,0,0.3), 0 3px 5px rgba(0,0,0,0.45); }
+
+  h2 { font-size: 22px; margin: 0 0 2px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; }
+  h3 { font-size: 16px; margin: 26px 0 6px; padding-top: 18px; border-top: 1px solid var(--rule); display: flex; align-items: center; gap: 10px; }
+  h3::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%;
+               background: var(--accent); box-shadow: 0 0 6px var(--accent), inset 0 -1px 1px rgba(0,0,0,0.3); }
+  .updated { color: var(--muted); font-size: 13px; margin: 0 0 16px; }
   p, li { margin: 0 0 12px; }
-  ul { padding-left: 22px; }
-  a { color: var(--link); }
+  section > :last-child { margin-bottom: 0; }
+  ul { padding-left: 20px; margin: 0; }
+  li::marker { color: var(--accent-low); }
+  a { color: var(--link); font-weight: 600; overflow-wrap: anywhere; }
+  /* The lit readout, like the timer display. */
   .summary {
-    border-left: 4px solid var(--accent);
-    padding: 12px 16px; margin: 16px 0 8px;
-    background: color-mix(in srgb, var(--accent) 12%, transparent);
+    background: var(--well); color: var(--accent);
+    border-radius: 12px; padding: 16px 18px; margin: 0 0 6px;
+    box-shadow: inset 0 2px 5px rgba(0,0,0,0.8), 0 1px 0 var(--panel-edge);
+    text-shadow: 0 0 10px rgba(255,199,110,0.45);
   }
-  footer { margin-top: 56px; color: var(--muted); font-size: 14px; }
+  footer { margin-top: 26px; color: var(--muted); font-size: 13px; text-align: center; }
+  @media (max-width: 420px) {
+    h1 { font-size: 23px; } .icon { width: 64px; height: 64px; border-radius: 15px; }
+    .panel { padding: 20px 16px; border-radius: 18px; }
+  }
 </style>
 </head>
 <body>
 <main>
-  <header>
+  <header class="panel">
+    <img class="icon icon-light" src="icon.png" alt="" width="84" height="84">
+    <img class="icon icon-dark" src="icon-dark.png" alt="" width="84" height="84">
     <h1>QUIET RADIO</h1>
-    <p class="by">by DoudesukaBrotha</p>
+    <p class="by">Calm sounds for sleep &amp; focus · by DoudesukaBrotha</p>
     <nav>
       <a href="#privacy">Privacy Policy</a>
       <a href="#support">Support</a>
     </nav>
   </header>
 
-  <section id="privacy">
+  <div class="panel faders" aria-hidden="true">
+    <div class="fader"><span>Rain</span><div class="track" style="--v:62%"><i></i><b></b></div><span>62%</span></div>
+    <div class="fader"><span>Ocean</span><div class="track" style="--v:38%"><i></i><b></b></div><span>38%</span></div>
+    <div class="fader"><span>Brown</span><div class="track" style="--v:20%"><i></i><b></b></div><span>20%</span></div>
+  </div>
+
+  <section id="privacy" class="panel">
     <h2>Privacy Policy</h2>
     <p class="updated">Effective November 28, 2026</p>
 
@@ -93,7 +166,7 @@
     <p>If this policy changes, the updated version will be published on this page with a new effective date.</p>
   </section>
 
-  <section id="support">
+  <section id="support" class="panel">
     <h2>Support</h2>
     <p>Questions, problems or ideas? Write to <a href="mailto:doudesukabrotha@gmail.com">doudesukabrotha@gmail.com</a>.</p>
     <p>Please include your iPhone model, iOS version and the Quiet Radio version shown when you tap the logo in the app.</p>
@@ -104,6 +177,7 @@
       <li>Master changes the overall volume and keeps the balance between your sounds. Open it for stereo Width and Mono output.</li>
       <li>Double-tap a slider thumb to restore its default, or tap either side of it to step by 10.</li>
       <li>Save a mix with <em>+</em>. Open the preset menu to recall, update or delete presets. The timer and Fade out stay as you set them.</li>
+      <li>The timer offers 15, 30 or 60 minutes, or any length up to 12 hours with <em>+</em>. ∞ plays until you pause.</li>
       <li>Playback continues with the screen locked. Calls and disconnected headphones pause the mix; press Play when you are ready.</li>
       <li>Keep the volume at a comfortable, low level, especially when sleeping with headphones.</li>
     </ul>
